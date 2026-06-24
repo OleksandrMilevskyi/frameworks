@@ -1,0 +1,101 @@
+{
+  "info": {
+    "_postman_id": "17949c39-2f0c-448a-bd98-e1b0757cbbb9",
+    "name": "Laravel — Driver CRUD API (варіант 47)",
+    "description": "CRUD-операції (GET, POST, PATCH, DELETE) для сутності Driver, реалізовані на Laravel 11 + Eloquent. Базовий шлях: /api. Запустіть `php artisan serve` у папці frameworks/laravel перед використанням колекції.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8001/api", "type": "string" },
+    { "key": "driver_id", "value": "1", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "GET /drivers — список водіїв",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/drivers?status=active",
+          "host": ["{{base_url}}"],
+          "path": ["drivers"],
+          "query": [
+            { "key": "status", "value": "active", "description": "опційний фільтр" }
+          ]
+        },
+        "description": "Повертає список водіїв. Підтримує фільтри query-параметрами: status, licenseCategory, fullName."
+      },
+      "response": []
+    },
+    {
+      "name": "GET /drivers/{id} — водій за id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/drivers/{{driver_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["drivers", "{{driver_id}}"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST /drivers — створити водія",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Петренко Петро Петрович\",\n  \"licenseNumber\": \"BB654321\",\n  \"licenseCategory\": \"C\",\n  \"phone\": \"+380631234567\",\n  \"birthDate\": \"1988-03-21\",\n  \"hireDate\": \"2021-09-01\",\n  \"status\": \"active\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{base_url}}/drivers",
+          "host": ["{{base_url}}"],
+          "path": ["drivers"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PATCH /drivers/{id} — оновити водія",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"fired\",\n  \"licenseCategory\": \"CE\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{base_url}}/drivers/{{driver_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["drivers", "{{driver_id}}"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE /drivers/{id} — видалити водія",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/drivers/{{driver_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["drivers", "{{driver_id}}"]
+        }
+      },
+      "response": []
+    }
+  ]
+}

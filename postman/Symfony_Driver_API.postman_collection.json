@@ -1,0 +1,97 @@
+{
+  "info": {
+    "_postman_id": "ac41d486-a2e9-4420-ab35-6927a0d56951",
+    "name": "Symfony — Driver CRUD API (варіант 47)",
+    "description": "CRUD-операції (GET, POST, PATCH, DELETE) для сутності Driver, реалізовані на Symfony 7 + Doctrine ORM. Базовий шлях: /api/v1. Запустіть `symfony serve` (або `php -S 127.0.0.1:8000 -t public`) у папці frameworks/symfony перед використанням колекції.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000/api/v1", "type": "string" },
+    { "key": "driver_id", "value": "1", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "GET /drivers — список водіїв",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/drivers?status=active",
+          "host": ["{{base_url}}"],
+          "path": ["drivers"],
+          "query": [
+            { "key": "status", "value": "active", "description": "опційний фільтр" }
+          ]
+        },
+        "description": "Повертає список водіїв. Підтримує фільтри query-параметрами: status, licenseCategory, fullName."
+      },
+      "response": []
+    },
+    {
+      "name": "GET /drivers/{id} — водій за id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/drivers/{{driver_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["drivers", "{{driver_id}}"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST /drivers — створити водія",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Іваненко Іван Іванович\",\n  \"licenseNumber\": \"AA123456\",\n  \"licenseCategory\": \"B\",\n  \"phone\": \"+380501234567\",\n  \"birthDate\": \"1990-05-12\",\n  \"hireDate\": \"2022-01-10\",\n  \"status\": \"active\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{base_url}}/drivers",
+          "host": ["{{base_url}}"],
+          "path": ["drivers"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PATCH /drivers/{id} — оновити водія",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"on_leave\",\n  \"phone\": \"+380671234567\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{base_url}}/drivers/{{driver_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["drivers", "{{driver_id}}"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE /drivers/{id} — видалити водія",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/drivers/{{driver_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["drivers", "{{driver_id}}"]
+        }
+      },
+      "response": []
+    }
+  ]
+}
