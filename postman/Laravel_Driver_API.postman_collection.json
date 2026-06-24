@@ -2,7 +2,6 @@
   "info": {
     "_postman_id": "17949c39-2f0c-448a-bd98-e1b0757cbbb9",
     "name": "Laravel — Driver CRUD API (варіант 47)",
-    "description": "CRUD-операції (GET, POST, PATCH, DELETE) для сутності Driver, реалізовані на Laravel 11 + Eloquent. Базовий шлях: /api. Запустіть `php artisan serve` у папці frameworks/laravel перед використанням колекції.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
